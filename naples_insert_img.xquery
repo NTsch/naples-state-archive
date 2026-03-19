@@ -7,7 +7,7 @@ declare namespace cei = "http://www.monasterium.net/NS/cei";
 for $charter in collection('/db/mom-data/metadata.charter.import/IT-ASNA')/atom:entry
 for $fig in $charter//cei:figure
 let $old-url := normalize-space($fig/cei:graphic/@url/data())
-return if (contains($old-url, 'jpg') and not(contains($old-url, 'images.monasterium.net'))) then 
+return if (contains($old-url, '.') and not(contains($old-url, 'images.monasterium.net'))) then 
     let $fond := substring-before(substring-after($charter/atom:id/text(), 'IT-ASNA/'), '/')
     let $new-url := concat('https://images.monasterium.net/img/IT-ASNA/', $fond, '/', $old-url)
     return update replace $fig/cei:graphic with <cei:graphic url="{$new-url}"/>
